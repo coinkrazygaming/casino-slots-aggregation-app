@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Games & Providers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .provider-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .provider-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .provider-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .game-count {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .provider-status {
+            font-size: 0.85em;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .provider-status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .provider-status.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .provider-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        .games-list {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .games-list.show {
+            display: block;
+        }
+
+        .game-item {
+            background: #f8f9fa;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .game-name {
+            font-weight: 500;
+        }
+
+        .game-type {
+            background: #e7f3ff;
+            color: #0066cc;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+        }
+
+        .toggle-games-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-games-btn:hover {
+            background: #5568d3;
+        }
+
+        .stats-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .launcher-badge {
+            display: inline-block;
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .launcher-badge.internal {
+            background: #cce5ff;
+            color: #0052cc;
+        }
+
+        .launcher-badge.redirect {
+            background: #ffd9b3;
+            color: #974f0c;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>Casino Games & Providers</h1>
+            <p>Browse all available games and game providers</p>
+        </div>
+
+        <div id="error-container"></div>
+
+        <div id="stats-container" class="stats-section" style="display: none;">
+            <div class="stats-title">Overview</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-providers">0</div>
+                    <div class="stat-label">Total Providers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="active-providers">0</div>
+                    <div class="stat-label">Active Providers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-games">0</div>
+                    <div class="stat-label">Total Games</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="active-games">0</div>
+                    <div class="stat-label">Active Games</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 15px;">Loading games and providers...</p>
+        </div>
+
+        <div id="providers-container" class="providers-grid" style="display: none;"></div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/control/gameslist';
+        
+        let allProviders = [
+            'pragmaticplay', 'mascot', 'hacksaw', 'netent', 'bsg', 
+            'betsoft', 'stakelogic', 'relax', 'relaxgaming', 'habanero', 
+            'playson', 'redtiger'
+        ];
+
+        let providerNames = {
+            'pragmaticplay': 'Pragmatic Play',
+            'mascot': 'Mascot Gaming',
+            'hacksaw': 'Hacksaw Gaming',
+            'netent': 'NetEnt',
+            'bsg': 'Betsoft Games',
+            'betsoft': 'Betsoft Games',
+            'stakelogic': 'Stakelogic',
+            'relax': 'Relax Gaming',
+            'relaxgaming': 'Relax Gaming',
+            'habanero': 'Habanero',
+            'playson': 'Playson',
+            'redtiger': 'Redtiger Gaming'
+        };
+
+        let launcherBehaviors = {
+            'pragmaticplay': 'internal_game',
+            'mascot': 'internal_game',
+            'hacksaw': 'redirect',
+            'netent': 'redirect',
+            'bsg': 'internal_game',
+            'betsoft': 'internal_game',
+            'stakelogic': 'internal_game',
+            'relax': 'internal_game',
+            'relaxgaming': 'internal_game',
+            'habanero': 'internal_game',
+            'playson': 'internal_game',
+            'redtiger': 'internal_game'
+        };
+
+        async function init() {
+            try {
+                const games = await fetchAllGames();
+                const groupedByProvider = groupGamesByProvider(games);
+                renderProviders(groupedByProvider);
+                updateStats(games, groupedByProvider);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError(`Failed to load games: ${error.message}`);
+            }
+        }
+
+        async function fetchAllGames() {
+            const response = await fetch(`${API_BASE}/list`);
+            if (!response.ok) {
+                throw new Error(`API returned ${response.status}`);
+            }
+            const data = await response.json();
+            return data.data || data || [];
+        }
+
+        function groupGamesByProvider(games) {
+            const grouped = {};
+            allProviders.forEach(provider => {
+                grouped[provider] = games.filter(game => game.provider === provider);
+            });
+            return grouped;
+        }
+
+        function renderProviders(providerGames) {
+            const container = document.getElementById('providers-container');
+            container.innerHTML = '';
+
+            Object.entries(providerGames).forEach(([providerId, games]) => {
+                const providerName = providerNames[providerId] || providerId;
+                const launcher = launcherBehaviors[providerId] || 'unknown';
+                const isActive = games.length > 0;
+
+                const card = document.createElement('div');
+                card.className = 'provider-card';
+                
+                const gamesHtml = games.length > 0 ? games.map(game => `
+                    <div class="game-item">
+                        <span class="game-name">${game.name || game.slug}</span>
+                        <span class="game-type">${game.type || 'slot'}</span>
+                    </div>
+                `).join('') : '<div style="color: #999; padding: 10px; text-align: center;">No games available</div>';
+
+                card.innerHTML = `
+                    <div class="provider-name">${providerName}</div>
+                    <div class="provider-info">
+                        <span class="game-count">${games.length} games</span>
+                        <span class="provider-status ${isActive ? 'active' : 'inactive'}">
+                            ${isActive ? 'Active' : 'No Games'}
+                        </span>
+                    </div>
+                    <div class="launcher-badge ${launcher === 'internal_game' ? 'internal' : 'redirect'}">
+                        ${launcher === 'internal_game' ? '🔲 Internal Game' : '🔗 Redirect'}
+                    </div>
+                    <button class="toggle-games-btn" onclick="toggleGames(this)">Show Games</button>
+                    <div class="games-list">
+                        ${gamesHtml}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            container.style.display = 'grid';
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('stats-container').style.display = 'block';
+        }
+
+        function toggleGames(button) {
+            const gamesList = button.nextElementSibling;
+            gamesList.classList.toggle('show');
+            button.textContent = gamesList.classList.contains('show') ? 'Hide Games' : 'Show Games';
+        }
+
+        function updateStats(games, providerGames) {
+            const totalProviders = Object.keys(providerGames).length;
+            const activeProviders = Object.values(providerGames).filter(g => g.length > 0).length;
+            const totalGames = games.length;
+            const activeGames = games.filter(g => g.active).length;
+
+            document.getElementById('total-providers').textContent = totalProviders;
+            document.getElementById('active-providers').textContent = activeProviders;
+            document.getElementById('total-games').textContent = totalGames;
+            document.getElementById('active-games').textContent = activeGames;
+        }
+
+        function showError(message) {
+            const errorContainer = document.getElementById('error-container');
+            errorContainer.innerHTML = `<div class="error-message">${message}</div>`;
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
