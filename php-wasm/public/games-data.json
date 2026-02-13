@@ -1,0 +1,153 @@
+{
+  "data": [
+    {
+      "gid": "pp_all_the_gold_megaways",
+      "slug": "all-the-gold-megaways",
+      "name": "All The Gold Megaways",
+      "provider": "pragmaticplay",
+      "type": "slot",
+      "demolink": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs20allgold&jurisdiction=99&curr=USD&mode=demo",
+      "active": 1
+    },
+    {
+      "gid": "pp_apollo_god_of_the_sun",
+      "slug": "apollo-god-of-the-sun",
+      "name": "Apollo God Of The Sun",
+      "provider": "pragmaticplay",
+      "type": "slot",
+      "demolink": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs20apollo&jurisdiction=99&curr=USD&mode=demo",
+      "active": 1
+    },
+    {
+      "gid": "pp_aztec_blazes",
+      "slug": "aztec-blazes",
+      "name": "Aztec Blazes",
+      "provider": "pragmaticplay",
+      "type": "slot",
+      "demolink": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs20aztecblazes&jurisdiction=99&curr=USD&mode=demo",
+      "active": 1
+    },
+    {
+      "gid": "pp_big_bass_bonanza",
+      "slug": "big-bass-bonanza",
+      "name": "Big Bass Bonanza",
+      "provider": "pragmaticplay",
+      "type": "slot",
+      "demolink": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs20bigbass&jurisdiction=99&curr=USD&mode=demo",
+      "active": 1
+    },
+    {
+      "gid": "pp_mighty_phoenix",
+      "slug": "mighty-phoenix",
+      "name": "Mighty Phoenix",
+      "provider": "pragmaticplay",
+      "type": "slot",
+      "demolink": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs20mightyphoenix&jurisdiction=99&curr=USD&mode=demo",
+      "active": 1
+    },
+    {
+      "gid": "mascot_book_of_gold",
+      "slug": "book-of-gold",
+      "name": "Book of Gold",
+      "provider": "mascot",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "mascot_lucky_leopard",
+      "slug": "lucky-leopard",
+      "name": "Lucky Leopard",
+      "provider": "mascot",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "hacksaw_gold_rush",
+      "slug": "gold-rush",
+      "name": "Gold Rush",
+      "provider": "hacksaw",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "hacksaw_lucky_cat",
+      "slug": "lucky-cat",
+      "name": "Lucky Cat",
+      "provider": "hacksaw",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "netent_starburst",
+      "slug": "starburst",
+      "name": "Starburst",
+      "provider": "netent",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "netent_gonzo_quest",
+      "slug": "gonzo-quest",
+      "name": "Gonzo's Quest",
+      "provider": "netent",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "betsoft_good_girl_bad_girl",
+      "slug": "good-girl-bad-girl",
+      "name": "Good Girl Bad Girl",
+      "provider": "betsoft",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "betsoft_lucky_88",
+      "slug": "lucky-88",
+      "name": "Lucky 88",
+      "provider": "betsoft",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "stakelogic_fortune_wheel",
+      "slug": "fortune-wheel",
+      "name": "Fortune Wheel",
+      "provider": "stakelogic",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "relax_mystery_reels",
+      "slug": "mystery-reels",
+      "name": "Mystery Reels",
+      "provider": "relaxgaming",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "habanero_win_win",
+      "slug": "win-win",
+      "name": "Win Win",
+      "provider": "habanero",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "playson_5_treasures",
+      "slug": "5-treasures",
+      "name": "5 Treasures",
+      "provider": "playson",
+      "type": "slot",
+      "active": 1
+    },
+    {
+      "gid": "redtiger_lucky_panda",
+      "slug": "lucky-panda",
+      "name": "Lucky Panda",
+      "provider": "redtiger",
+      "type": "slot",
+      "active": 1
+    }
+  ]
+}
