@@ -350,34 +350,40 @@
 
         async function init() {
             try {
-                const games = await fetchAllGames();
+                let games = await fetchAllGames();
                 const groupedByProvider = groupGamesByProvider(games);
                 renderProviders(groupedByProvider);
                 updateStats(games, groupedByProvider);
             } catch (error) {
                 console.error('Error loading data:', error);
-                if (error.message.includes('Failed to fetch') || error.message.includes('ECONNREFUSED')) {
-                    showError(`Backend not running. Please start the gameserver:<br><br><code style="background: #f0f0f0; padding: 5px 10px; border-radius: 4px; display: inline-block;">cd gameserver && docker-compose -f docker-compose.develop.yml up -d</code><br><br>Then refresh this page.`);
-                } else {
+                try {
+                    console.log('API failed, loading from local fallback...');
+                    const games = await fetchLocalGames();
+                    const groupedByProvider = groupGamesByProvider(games);
+                    renderProviders(groupedByProvider);
+                    updateStats(games, groupedByProvider);
+                } catch (fallbackError) {
                     showError(`Failed to load games: ${error.message}`);
                 }
             }
         }
 
         async function fetchAllGames() {
-            try {
-                const response = await fetch(`${API_BASE}/list`, { timeout: 5000 });
-                if (!response.ok) {
-                    throw new Error(`API returned ${response.status}`);
-                }
-                const data = await response.json();
-                return data.data || data || [];
-            } catch (error) {
-                if (error.message.includes('Failed to fetch')) {
-                    throw new Error('Failed to fetch - Backend server not responding');
-                }
-                throw error;
+            const response = await fetch(`${API_BASE}/list`);
+            if (!response.ok) {
+                throw new Error(`API returned ${response.status}`);
             }
+            const data = await response.json();
+            return data.data || data || [];
+        }
+
+        async function fetchLocalGames() {
+            const response = await fetch('/games-data.json');
+            if (!response.ok) {
+                throw new Error(`Local data not available`);
+            }
+            const data = await response.json();
+            return data.data || data || [];
         }
 
         function groupGamesByProvider(games) {
